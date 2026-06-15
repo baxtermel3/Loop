@@ -122,18 +122,6 @@ extension AlertPermissionsChecker {
                                                           backgroundContent: unsafeNotificationPermissionsAlertContent,
                                                           trigger: .immediate)
 
-    static func constructUnsafeNotificationPermissionsInAppAlert(acknowledgementCompletion: @escaping () -> Void ) -> UIAlertController {
-        dispatchPrecondition(condition: .onQueue(.main))
-        let alertController = UIAlertController(title: Self.unsafeNotificationPermissionsAlertContent.title,
-                                                message: Self.unsafeNotificationPermissionsAlertContent.body,
-                                                preferredStyle: .alert)
-        let titleImageAttachment = NSTextAttachment()
-        titleImageAttachment.image = UIImage(systemName: "exclamationmark.triangle.fill")?.withTintColor(.critical)
-        titleImageAttachment.bounds = CGRect(x: titleImageAttachment.bounds.origin.x, y: -10, width: 40, height: 35)
-        let titleWithImage = NSMutableAttributedString(attachment: titleImageAttachment)
-        titleWithImage.append(NSMutableAttributedString(string: "\n\n", attributes: [.font: UIFont.systemFont(ofSize: 8)]))
-        titleWithImage.append(NSMutableAttributedString(string: Self.unsafeNotificationPermissionsAlertContent.title, attributes: [.font: UIFont.preferredFont(forTextStyle: .headline)]))
-        alertController.setValue(titleWithImage, forKey: "attributedTitle")
 
         let messageImageAttachment = NSTextAttachment()
         messageImageAttachment.image = UIImage(named: "notification-permissions-on")
