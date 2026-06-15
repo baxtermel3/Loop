@@ -33,7 +33,7 @@ enum LoopConstants {
 
     static let minimumChartWidthPerHour: CGFloat = 50
 
-    static let statusChartMinimumHistoryDisplay: TimeInterval = .hours(1)
+    static let statusChartMinimumHistoryDisplay: TimeInterval = .hours(3)
 
     static let glucoseChartDefaultDisplayBound =
         HKQuantity(unit: .milligramsPerDeciliter, doubleValue: 100)...HKQuantity(unit: .milligramsPerDeciliter, doubleValue: 175)
