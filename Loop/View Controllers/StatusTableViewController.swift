@@ -750,7 +750,7 @@ final class StatusTableViewController: LoopChartsTableViewController {
     }
 
     private var shouldShowBannerWarning: Bool {
-        alertPermissionsChecker.showWarning || alertMuter.configuration.shouldMute
+        false
     }
 
     private func updateBannerRow(animated: Bool) {
